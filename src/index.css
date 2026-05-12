@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 15% 4%;
+    --foreground: 210 15% 93%;
+
+    --card: 220 15% 8%;
+    --card-foreground: 210 15% 93%;
+
+    --popover: 220 15% 8%;
+    --popover-foreground: 210 15% 93%;
+
+    --primary: 192 75% 48%;
+    --primary-foreground: 220 20% 4%;
+
+    --secondary: 220 12% 14%;
+    --secondary-foreground: 210 15% 90%;
+
+    --muted: 220 10% 16%;
+    --muted-foreground: 220 8% 55%;
+
+    --accent: 38 85% 52%;
+    --accent-foreground: 220 20% 4%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 12% 16%;
+    --input: 220 12% 16%;
+    --ring: 192 75% 48%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 15% 6%;
+    --sidebar-foreground: 210 10% 80%;
+    --sidebar-primary: 192 75% 48%;
+    --sidebar-primary-foreground: 220 20% 4%;
+    --sidebar-accent: 220 10% 14%;
+    --sidebar-accent-foreground: 210 10% 80%;
+    --sidebar-border: 220 12% 16%;
+    --sidebar-ring: 192 75% 48%;
+
+    --color-1: 0 100% 63%;
+    --color-2: 270 100% 63%;
+    --color-3: 210 100% 63%;
+    --color-4: 195 100% 63%;
+    --color-5: 90 100% 63%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(192 75% 48%), hsl(210 80% 60%));
+  }
+
+  .text-gradient-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(38 85% 52%), hsl(28 90% 58%));
+  }
+
+  .section-padding {
+    @apply py-28 md:py-36 px-4 md:px-6;
+  }
+}
+
+/* Scroll color transition — homepage first 3 sections only */
+[data-section-one],
+[data-section-two],
+[data-section-three] {
+  transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: background-color;
+}
+
+[data-section-one].is-visible   { background-color: #0F172A; }
+[data-section-two].is-visible   { background-color: #1E293B; }
+[data-section-three].is-visible { background-color: #434445; }
+
+/* Section divider — concave wave cut */
+.section-divider {
+  line-height: 0;
+  overflow: hidden;
+  background-color: hsl(var(--background));
+}
+
+.section-divider svg {
+  display: block;
+  width: 100%;
+  height: 80px;
+}
+
+/* The fill inherits the animated background of its parent section */
+[data-section-three] .divider-fill {
+  fill: hsl(220 15% 4%); /* default: dark (same as --background) */
+  transition: fill 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-section-three].is-visible .divider-fill {
+  fill: #434445; /* matches [data-section-three].is-visible background */
+}
+
+/* Tree Gallery — SVG branch line draw animation */
+.tree-branch-line {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: tree-draw-line 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes tree-draw-line {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Database REST API Animation */
+.database {
+  offset-anchor: 10px 0px;
+  animation: database-animation-path;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  animation-duration: 4s;
+  animation-delay: 1s;
+}
+
+.db-light-1 {
+  offset-path: path("M 31 10 v 15 q 0 5 5 5 h 59 q 5 0 5 5 v 25");
+}
+
+.db-light-2 {
+  offset-path: path("M 77 10 v 10 q 0 5 5 5 h 13 q 5 0 5 5 v 25");
+}
+
+.db-light-3 {
+  offset-path: path("M 124 10 v 10 q 0 5 -5 5 h -14 q -5 0 -5 5 v 25");
+}
+
+.db-light-4 {
+  offset-path: path("M 170 10 v 15 q 0 5 -5 5 h -60 q -5 0 -5 5 v 25");
+}
+
+@keyframes database-animation-path {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
